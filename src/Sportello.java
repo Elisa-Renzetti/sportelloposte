@@ -1,49 +1,27 @@
-/**
- * Classe che implementa il thread Sportello,
- * che serve i clienti delle
- * poste che arrivano via via, ovvero è il thread
- * consumatore delle risorse condivise
- * listaNumeri, ultimoArrivo, ultimoServito
- * @author frida
- * @version 1.0
- */
-public class Sportello implements Runnable {
-    /**
-     * risorsa condivise fra i due thread (ListaClienti)
-     */
-    private ListaClienti listaClienti;
+public class Sportello extends Thread {
 
-    private final int minTempoServizio = 200;
-    private final int maxTempoServizio = 1000;
-    private String nome;
-    /**
-     * constructor
-     * @param listaClienti, String nome operatore
-     */
-    public Sportello(ListaClienti listaClienti, String nome) {
-        this.listaClienti = listaClienti;
-        this.nome = nome;
+    private ListaClienti lista;
+    private boolean aperto = true;
+
+    public Sportello(ListaClienti lista) {
+        this.lista = lista;
     }
 
-    /**
-     * TODO: cosa fa?
-     * @see Runnable
-     */
-    public void run() {
-        try {
-            while (!Thread.interrupted()) {
-                Integer clienteServito = listaClienti.rimuoviCliente(nome);
-                //tempo di servizio variabile nel range [1,4] secondi
-                int tempoServizio = (int) (Math.random() * (maxTempoServizio
-                        - minTempoServizio + 1) + minTempoServizio);
-                Thread.sleep(tempoServizio);
-                //Thread.sleep(1000); //tempo di servizio fisso
+    public void chiudi() {
+        aperto = false;
+    }
 
+    @Override
+    public void run() {
+        while (aperto) {
+            try {
+                Integer cliente = lista.prossimoCliente();
+                System.out.println("Servito cliente " + cliente);
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
             }
-        } catch (InterruptedException e) {
-            System.out.println("Thread interrotto durante lo sleep");
-        } finally {
-            System.out.println("Sportello Chiuso");
         }
+        System.out.println("Sportello Chiuso");
     }
 }
