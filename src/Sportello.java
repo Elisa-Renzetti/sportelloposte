@@ -7,6 +7,7 @@ public class Sportello extends Thread {
         this.lista = lista;
     }
 
+
     public void chiudi() {
         aperto = false;
     }

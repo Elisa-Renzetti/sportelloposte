@@ -3,6 +3,7 @@ import java.time.LocalTime;
 
 public class SimulatorePoste {
 
+
     public static void main(String[] args) throws InterruptedException {
 
         LocalTime time1 = LocalTime.now();

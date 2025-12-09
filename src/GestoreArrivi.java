@@ -16,6 +16,7 @@ public class GestoreArrivi extends Thread {
     public int getClientiRifiutati() {
         return clientiRifiutati;
     }
+
     @Override
     public void run() {
         while (aperto) {
