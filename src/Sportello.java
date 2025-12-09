@@ -10,7 +10,6 @@ public class Sportello extends Thread {
     public void chiudi() {
         aperto = false;
     }
-
     @Override
     public void run() {
         while (aperto) {

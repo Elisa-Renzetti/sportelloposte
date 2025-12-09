@@ -8,7 +8,6 @@ public class ListaClienti {
     public ListaClienti() {
         lista = new ArrayList<>();
     }
-
     public synchronized boolean aggiungiCliente(int id) {
         if (lista.size() >= MAX_ATTESA) {
             return false; // coda piena

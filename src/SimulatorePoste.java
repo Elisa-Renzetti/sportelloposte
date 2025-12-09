@@ -5,7 +5,7 @@ public class SimulatorePoste {
 
     public static void main(String[] args) throws InterruptedException {
 
-        LocalTime time1 = LocalTime.now(); // apertura
+        LocalTime time1 = LocalTime.now();
         System.out.println("Apertura poste: " + time1);
 
         ListaClienti lista = new ListaClienti();
